@@ -107,6 +107,21 @@ git config --global core.longpaths true
 ### 6. The app doesn't auto-update
 Correct — auto-update points at the official Paradev releases, which have no Windows build. Check this repo's [releases page](https://github.com/owshub/paradev-windows/releases) for newer Windows builds and install over the top.
 
+## ⚠️ Known Windows issues (found by auditing the Paradev source)
+
+Paradev was built Mac-first; its Windows code paths are unfinished. These are real issues in the app code itself — not your PC:
+
+1. **"Open in VS Code / Cursor" says not installed, even when it is** — the open-in-editor code has a macOS branch and a Linux branch, but *no Windows branch*. Windows is treated like Linux and the editor's `.cmd` launcher is started the Unix way, which Windows can't run, so Paradev reports it as missing.
+2. **"Agent not found" for installed agents** — the helper that turns `claude` / `codex` into a full path on Mac/Linux explicitly does nothing on Windows (`if win32, return name unchanged`), and it doesn't know about `.exe` / `.cmd` extensions at all. npm-installed agents are `.cmd` files, so they get missed.
+3. **Newly installed tools invisible until restart** — Paradev learns your PATH from a Unix login shell (`.zshrc`/`.bashrc` style). Windows has no such shell, so it falls back to whatever Windows Explorer knew when the app started. Install an agent → fully quit and reopen Paradev.
+4. **Killing agents/terminals can leave orphan processes** — cleanup uses Unix signals (SIGTERM/SIGKILL) and doesn't kill Windows process trees (`taskkill /T`), so agent child processes can keep running after you close them.
+5. **No working auto-update** — the updater points at the official Paradev releases, which contain no Windows installer. Get new Windows builds from this repo's releases page.
+6. **Very long paths can break cloning/worktrees** — the repo has paths over Windows' classic 260-character limit. Run `git config --global core.longpaths true` once (fix #5 above).
+7. **Notification sounds may not play** — the sound code is built around macOS `afplay`; expect silent notifications on Windows.
+8. **Weaker file-permission protection** — auth tokens and the local database are protected with POSIX file modes (`0o600`), which don't restrict access on Windows the way they do on Mac/Linux.
+
+Fixes for #1 and #2 are being prepared as a patch to the build fork. The rest are documented so you know they're app issues, not your setup.
+
 ### 7. Still stuck?
 Open an issue on this repo with a screenshot of the error, or check upstream issues at [ParadevAI/Paradev/issues](https://github.com/ParadevAI/Paradev/issues) — Windows is untested upstream, so some rough edges are expected.
 
