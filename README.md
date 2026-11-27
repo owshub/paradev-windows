@@ -10,11 +10,11 @@ Paradev is the open-source workspace for running AI coding agents — Claude Cod
 
 ## ⬇️ Direct download
 
-### → [Download Paradev-2.0.12-x64.exe](https://github.com/owshub/paradev-windows/releases/download/v2.0.12/Paradev-2.0.12-x64.exe)
+### → [Download Paradev-2.0.13-x64.exe](https://github.com/owshub/paradev-windows/releases/download/v2.0.13/Paradev-2.0.13-x64.exe)
 
-- **Version:** 2.0.12 · **Platform:** Windows 10/11, 64-bit (x64) · **Size:** 213 MB
+- **Version:** 2.0.13 · **Platform:** Windows 10/11, 64-bit (x64) · **Size:** 213 MB
 - **Installer type:** NSIS setup (.exe) — choose your install folder, Start-menu shortcut included
-- **SHA-256:** `4dff38a3a6a922412b7d8050854397dc03595255b512ab6c7e641520293e5ad1`
+- **SHA-256:** `01bc5d9de5b776bde0e4b3346dde07a1b5d0a51ddbd7614d7c892266d8113033`
 - All releases: [github.com/owshub/paradev-windows/releases](https://github.com/owshub/paradev-windows/releases)
 - Web page: [owshub.github.io/paradev-windows](https://owshub.github.io/paradev-windows/)
 
@@ -23,7 +23,7 @@ Paradev is the open-source workspace for running AI coding agents — Claude Cod
 Open **PowerShell** and paste this — it downloads the installer and starts it:
 
 ```powershell
-curl.exe -L -o "$env:USERPROFILE\Downloads\Paradev-2.0.12-x64.exe" https://github.com/owshub/paradev-windows/releases/download/v2.0.12/Paradev-2.0.12-x64.exe; & "$env:USERPROFILE\Downloads\Paradev-2.0.12-x64.exe"
+curl.exe -L -o "$env:USERPROFILE\Downloads\Paradev-2.0.13-x64.exe" https://github.com/owshub/paradev-windows/releases/download/v2.0.13/Paradev-2.0.13-x64.exe; & "$env:USERPROFILE\Downloads\Paradev-2.0.13-x64.exe"
 ```
 
 Prefer to do it by hand? Download the .exe from the link above, run it, and finish the setup. Then open **Paradev** from your Start menu.
@@ -42,7 +42,7 @@ Upstream project: [ParadevAI/Paradev](https://github.com/ParadevAI/Paradev) · W
 
 ## 🛠 Troubleshooting — common issues & fixes
 
-### 1. "Git user is not configured"
+### 1. "Git user is not configured" — ✅ fixed in v2.0.13 for project creation (the app now supplies its own identity for its first commit when yours is unset). For your *own* commits, set your identity once as below:
 Paradev shows: *Git user is not configured. Run: git config --global user.name "Your Name" && git config --global user.email "you@example.com"*
 
 **Why:** Git stamps every commit with a name + email, and a fresh Git install doesn't know yours yet. Your Paradev *login* doesn't fill this in — Paradev's account and your local Git program are separate things, and Git only reads its own config file.
@@ -120,14 +120,14 @@ Paradev was built Mac-first; its Windows code paths are unfinished. These are re
 7. **Notification sounds may not play** — the sound code is built around macOS `afplay`; expect silent notifications on Windows.
 8. **Weaker file-permission protection** — auth tokens and the local database are protected with POSIX file modes (`0o600`), which don't restrict access on Windows the way they do on Mac/Linux.
 
-Fixes for #1 and #2 are being prepared as a patch to the build fork. The rest are documented so you know they're app issues, not your setup.
+**✅ Fixed in v2.0.13** (this repo's current build): #1 (Open-in-IDE), #2 (agent not found), the "Git user is not configured" block on project creation, and #3 (environment/PATH now loads fresh from the Windows registry). The rest are documented so you know they're app issues, not your setup.
 
 ### 7. Still stuck?
 Open an issue on this repo with a screenshot of the error, or check upstream issues at [ParadevAI/Paradev/issues](https://github.com/ParadevAI/Paradev/issues) — Windows is untested upstream, so some rough edges are expected.
 
 ## About this Windows build
 
-- Built from the official Paradev source (v2.0.12) on a GitHub Actions `windows-latest` runner, using upstream's own electron-builder Windows target (NSIS, x64), with the native modules `node-pty` and `better-sqlite3` compiled for Windows/Electron
+- Built from the official Paradev source (v2.0.13) on a GitHub Actions `windows-latest` runner, using upstream's own electron-builder Windows target (NSIS, x64), with the native modules `node-pty` and `better-sqlite3` compiled for Windows/Electron
 - Build source and workflow: [owshub/Paradev](https://github.com/owshub/Paradev) · Successful build run: [#46055575767](https://github.com/owshub/Paradev/actions/runs/46055575767)
 - **Unofficial** — not made or endorsed by the Paradev team. Screenshot above is the official Paradev dashboard image from paradev.com
 - Paradev itself is MIT-licensed by its authors; this repo just packages a Windows build of it
