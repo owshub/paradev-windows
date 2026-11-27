@@ -41,7 +41,7 @@
 git config --global user.email "you@example.com"</code></pre>
   <p><strong>"Windows protected your PC"</strong> — the build is unsigned; click <strong>More info → Run anyway</strong>.</p>
   <p><strong>Git not found</strong> — install Git from <a href="https://git-scm.com/download/win">git-scm.com</a> or run <code>winget install --id Git.Git -e</code>, then restart Paradev.</p>
-  <p><strong>Agent (Claude Code / Codex) not found</strong> — Paradev is the workspace, not the agent. Install your agent CLI separately and sign in to it once.</p>
+  <p><strong>"Agent not found" / "IDE not found" for everything</strong> — Paradev includes no agents; it only finds programs already installed on your PC. Install one first, e.g. Claude Code in PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> — then sign in to it once, fully restart Paradev, and select it again.</p>
   <p><strong>"Filename too long"</strong> when cloning source — run <code>git config --global core.longpaths true</code> and retry.</p>
   <p><strong>No auto-update</strong> — check the <a href="https://github.com/owshub/paradev-windows/releases">releases page</a> for newer Windows builds.</p>
 

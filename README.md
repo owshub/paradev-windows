@@ -69,8 +69,33 @@ winget install --id Git.Git -e
 
 Restart Paradev afterwards.
 
-### 4. My agent (Claude Code / Codex) is not found
-Paradev is the *workspace*, not the agent — it does not include Claude Code, Codex, or any subscription. Install the agent CLI separately (e.g. Claude Code or Codex CLI), sign in to it in a terminal once, then Paradev can run it.
+### 4. "Agent not found" / "IDE not found" after selecting one
+You pick Claude Code, Codex (or "Open in VS Code") and Paradev says **not found** for every agent/IDE.
+
+**Why:** Paradev is only the *workspace* — it does not include any agent or IDE. It looks for programs that are already installed on your PC (it searches your Windows `PATH` for `claude`, `codex`, etc.). Nothing installed = nothing found. This is the most common first-run issue on Windows.
+
+**Fix — install at least one agent, then restart Paradev:**
+
+Claude Code (PowerShell):
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+Codex (needs [Node.js](https://nodejs.org) installed first):
+```powershell
+npm install -g @openai/codex
+```
+Gemini CLI (also via Node.js):
+```powershell
+npm install -g @google/gemini-cli
+```
+
+Then:
+1. In PowerShell run `claude --version` (or `codex --version`) — it should print a version, and `where.exe claude` should show a path
+2. Run the agent once in the terminal and sign in with your own subscription (Paradev uses *your* plan, it doesn't provide one)
+3. **Fully close Paradev and reopen it** — apps started from the Start menu don't see PATH changes until restarted
+4. Select the agent again — it will now be found
+
+Same story for IDEs: "Open in VS Code / Cursor" only works if that editor is actually installed on the PC.
 
 ### 5. "Filename too long" when cloning or building from source
 Paradev has very deeply nested source files that exceed Windows' classic 260-character path limit. Enable long paths once, then retry:
