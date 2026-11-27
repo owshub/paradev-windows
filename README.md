@@ -122,7 +122,12 @@ Paradev was built Mac-first; its Windows code paths are unfinished. These are re
 
 **✅ Fixed in v2.0.13** (this repo's current build): #1 (Open-in-IDE), #2 (agent not found), the "Git user is not configured" block on project creation, and #3 (environment/PATH now loads fresh from the Windows registry). The rest are documented so you know they're app issues, not your setup.
 
-### 7. Still stuck?
+### 7. Settings → Environments says "Could not load environments"
+This is **not** about environment variables on your PC. "Environments" in Paradev Settings is a **cloud feature** — remote workspace templates stored on Paradev's servers, tied to your Paradev account and organization. The page loads them from Paradev's cloud API, so it fails when you're not fully signed in, your session expired, your account has no organization/plan for cloud workspaces, or the network blocks the API.
+
+**Good news:** it does not affect local work at all. Local projects, terminals and agents on your own PC don't use cloud Environments — you can safely ignore this page unless you specifically want Paradev's paid cloud workspaces. If you do want them: sign out and back into Paradev, check your plan includes cloud environments, and try again on a network without a strict firewall/VPN.
+
+### 8. Still stuck?
 Open an issue on this repo with a screenshot of the error, or check upstream issues at [ParadevAI/Paradev/issues](https://github.com/ParadevAI/Paradev/issues) — Windows is untested upstream, so some rough edges are expected.
 
 ## About this Windows build
