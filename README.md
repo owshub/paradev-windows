@@ -4,7 +4,9 @@
 
 Paradev is the open-source workspace for running AI coding agents — Claude Code, Codex, OpenCode, Gemini CLI, Cursor Agent and more — in parallel, each in its own Git worktree, branch and terminal. The official Paradev releases ship **macOS and Linux only** ("Windows: not yet available"). This repository exists for one purpose: **Paradev for Windows, ready to download.**
 
-![Paradev dashboard running — workspaces sidebar, a Claude Code agent working, and the changes panel (official Paradev screenshot)](assets/paradev-dashboard.png)
+![Paradev running live on Windows — real screenshot from a Windows PC: dashboard, project on the main branch, ready to run agents](assets/paradev-windows-live.png)
+
+*The screenshot above is Paradev from this build, running live on a real Windows PC.*
 
 ## ⬇️ Direct download
 
