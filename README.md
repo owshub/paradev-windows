@@ -137,6 +137,9 @@ Open an issue on this repo with a screenshot of the error, or check upstream iss
 **Is there an official Paradev for Windows?**
 No. As of v2.0.12 the official releases are macOS (.dmg) and experimental Linux (AppImage/.deb) only. This repo provides the Windows build.
 
+**Why didn't the installer ask for administrator permission? Is it really installed, or does it only run?**
+It really installed. This build uses a *per-user* install: it puts Paradev in your own account folder (`%LOCALAPPDATA%\Programs\Paradev`), which Windows doesn't protect, so no admin prompt is needed. That's why it appears in your Start menu and remembers your projects between launches — a portable "run-only" app wouldn't. It also means Paradev is installed for your Windows account only, not for other users of the same PC.
+
 **Is this the full Paradev app?**
 Yes — the complete desktop app, compiled for Windows from the official source, not a web wrapper.
 
