@@ -10,11 +10,11 @@ Paradev is the open-source workspace for running AI coding agents — Claude Cod
 
 ## ⬇️ Direct download
 
-### → [Download Paradev-2.0.13-x64.exe](https://github.com/owshub/paradev-windows/releases/download/v2.0.13/Paradev-2.0.13-x64.exe)
+### → [Download Paradev-2.0.15-x64.exe](https://github.com/owshub/paradev-windows/releases/download/v2.0.15/Paradev-2.0.15-x64.exe)
 
-- **Version:** 2.0.13 · **Platform:** Windows 10/11, 64-bit (x64) · **Size:** 213 MB
+- **Version:** 2.0.15 · **Platform:** Windows 10/11, 64-bit (x64) · **Size:** 213 MB
 - **Installer type:** NSIS setup (.exe) — choose your install folder, Start-menu shortcut included
-- **SHA-256:** `01bc5d9de5b776bde0e4b3346dde07a1b5d0a51ddbd7614d7c892266d8113033`
+- **SHA-256:** `046d3cdfecc1b1d78cfad595612a87b37b11a021db1c0e1689b25f684cc9ceb3`
 - All releases: [github.com/owshub/paradev-windows/releases](https://github.com/owshub/paradev-windows/releases)
 - Web page: [owshub.github.io/paradev-windows](https://owshub.github.io/paradev-windows/)
 
@@ -23,7 +23,7 @@ Paradev is the open-source workspace for running AI coding agents — Claude Cod
 Open **PowerShell** and paste this — it downloads the installer and starts it:
 
 ```powershell
-curl.exe -L -o "$env:USERPROFILE\Downloads\Paradev-2.0.13-x64.exe" https://github.com/owshub/paradev-windows/releases/download/v2.0.13/Paradev-2.0.13-x64.exe; & "$env:USERPROFILE\Downloads\Paradev-2.0.13-x64.exe"
+curl.exe -L -o "$env:USERPROFILE\Downloads\Paradev-2.0.15-x64.exe" https://github.com/owshub/paradev-windows/releases/download/v2.0.15/Paradev-2.0.15-x64.exe; & "$env:USERPROFILE\Downloads\Paradev-2.0.15-x64.exe"
 ```
 
 Prefer to do it by hand? Download the .exe from the link above, run it, and finish the setup. Then open **Paradev** from your Start menu.
@@ -74,7 +74,7 @@ You pick Claude Code, Codex (or "Open in VS Code") and Paradev says **not found*
 
 **Why:** Paradev is only the *workspace* — it does not include any agent or IDE. It looks for programs that are already installed on your PC (it searches your Windows `PATH` for `claude`, `codex`, etc.). Nothing installed = nothing found. This is the most common first-run issue on Windows.
 
-**Fix — install at least one agent, then restart Paradev:**
+**Fix — in v2.0.15+, just select the agent: Paradev installs Claude/Codex/Gemini/OpenCode automatically when missing, then launches it.** To install one yourself instead, then restart Paradev:
 
 Claude Code (PowerShell):
 ```powershell
@@ -120,7 +120,7 @@ Paradev was built Mac-first; its Windows code paths are unfinished. These are re
 7. **Notification sounds may not play** — the sound code is built around macOS `afplay`; expect silent notifications on Windows.
 8. **Weaker file-permission protection** — auth tokens and the local database are protected with POSIX file modes (`0o600`), which don't restrict access on Windows the way they do on Mac/Linux.
 
-**✅ Fixed in v2.0.13** (this repo's current build): #1 (Open-in-IDE), #2 (agent not found), the "Git user is not configured" block on project creation, and #3 (environment/PATH now loads fresh from the Windows registry). The rest are documented so you know they're app issues, not your setup.
+**✅ Fixed in v2.0.15** (this repo's current build): #1 (Open-in-IDE), #2 (agent not found), the "Git user is not configured" block on project creation, #3 (environment/PATH loads fresh from the Windows registry) — plus the chat version gate falsely reporting npm-installed agents as "not found / install a newer version", automatic installation of a selected agent that isn't installed yet, PowerShell as the default terminal instead of cmd.exe, and PowerShell-correct quoting for prompts. The rest are documented so you know they're app issues, not your setup.
 
 ### 7. Settings → Environments says "Could not load environments"
 This is **not** about environment variables on your PC. "Environments" in Paradev Settings is a **cloud feature** — remote workspace templates stored on Paradev's servers, tied to your Paradev account and organization. The page loads them from Paradev's cloud API, so it fails when you're not fully signed in, your session expired, your account has no organization/plan for cloud workspaces, or the network blocks the API.
@@ -132,7 +132,7 @@ Open an issue on this repo with a screenshot of the error, or check upstream iss
 
 ## About this Windows build
 
-- Built from the official Paradev source (v2.0.13) on a GitHub Actions `windows-latest` runner, using upstream's own electron-builder Windows target (NSIS, x64), with the native modules `node-pty` and `better-sqlite3` compiled for Windows/Electron
+- Built from the official Paradev source (v2.0.15) on a GitHub Actions `windows-latest` runner, using upstream's own electron-builder Windows target (NSIS, x64), with the native modules `node-pty` and `better-sqlite3` compiled for Windows/Electron
 - Build source and workflow: [owshub/Paradev](https://github.com/owshub/Paradev) · Successful build run: [#46055575767](https://github.com/owshub/Paradev/actions/runs/46055575767)
 - **Unofficial** — not made or endorsed by the Paradev team. Screenshot above is the official Paradev dashboard image from paradev.com
 - Paradev itself is MIT-licensed by its authors; this repo just packages a Windows build of it
